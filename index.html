@@ -234,9 +234,10 @@ const ATHER_LEAD_MASTER_BY_MONTH = {
   "Jun'2026": "https://docs.google.com/spreadsheets/d/1qAvzs6ucsPtk3joTsYeHijk2Tx_JRcCBsXzKDbnEOPc/edit?gid=2013005874#gid=2013005874",
   "Jul'2026": "https://docs.google.com/spreadsheets/d/1t29vI-JdKu7HDaaLX33N3wFnhylFLbOkwPhyWc6ZKiA/edit?gid=2013005874#gid=2013005874",
   "Aug'2026": "https://docs.google.com/spreadsheets/d/18oNdrfWNJjZkpBRe3dsoj8r-auOVeZyad9dbJ1lIMAo/edit?gid=2013005874#gid=2013005874",
-  "Sep'2026": "https://docs.google.com/spreadsheets/d/1tkvHOk6S3tdl1Mdzcfi1b5B8yeyIcWXtKs3jmiVroDM/edit?gid=2013005874#gid=2013005874",
-  "Oct'2026": "https://docs.google.com/spreadsheets/d/1WgyRvNW02UxCYyhQDLfaFa86RciciSeGXeQmBF7ymIg/edit?gid=2013005874#gid=2013005874",
-  "Nov'2026": "https://docs.google.com/spreadsheets/d/1MdlYzXsJ1rAZ1PfVDNXE7n8IGaHQuoW25QHh3tq6XRc/edit?gid=2013005874#gid=2013005874",
+  "Sep'2026": "https://docs.google.com/spreadsheets/d/1d5XJGbZqvg0BIpOaUG0iX4OTqX7R_PkS64dBknVX8aI/edit?gid=2013005874#gid=2013005874",
+  "Oct'2026": "https://docs.google.com/spreadsheets/d/1tkvHOk6S3tdl1Mdzcfi1b5B8yeyIcWXtKs3jmiVroDM/edit?gid=2013005874#gid=2013005874",
+  "Nov'2026": "https://docs.google.com/spreadsheets/d/1WgyRvNW02UxCYyhQDLfaFa86RciciSeGXeQmBF7ymIg/edit?gid=2013005874#gid=2013005874",
+  "Dec'2026": "https://docs.google.com/spreadsheets/d/1MdlYzXsJ1rAZ1PfVDNXE7n8IGaHQuoW25QHh3tq6XRc/edit?gid=2013005874#gid=2013005874",
 };
 
 const ATHER_SHEETS_CONFIG = Object.freeze({
@@ -4950,7 +4951,7 @@ const ActionPlanTab = React.memo(function ActionPlanTab({ data, rawJoined, filte
    RETAIL JOURNEY TAB — retails by lead-cohort age (M1 = retailed in the lead's own month)
    Standalone: reads rawJoined / nsRetailRows only, ignores the global filters and mode toggle.
    ════════════════════════════════════════════════════════════════════ */
-const VINTAGE_MONTHS=["May'2026","Jun'2026","Jul'2026","Aug'2026","Sep'2026","Oct'2026","Nov'2026"];
+const VINTAGE_MONTHS=["May'2026","Jun'2026","Jul'2026","Aug'2026","Sep'2026","Oct'2026","Nov'2026","Dec\'2026"];
 const VINTAGE_AGES=[4,3,2,1];
 const VintageTab = React.memo(function VintageTab({ rawJoined, nsRetailRows, viewerMode }) {
   const [incNB, setIncNB] = useState(false);
