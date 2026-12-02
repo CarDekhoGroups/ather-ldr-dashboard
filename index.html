@@ -298,7 +298,8 @@ async function guardedSheetText(key, label, fetchText){
   return text;
 }
 function sheetLabel(url){ const e=Object.entries(ATHER_LEAD_MASTER_BY_MONTH).find(([m,u])=>u===url); return e ? 'Lead Master '+e[0] : 'Retail sheet'; }
-async function fetchSheetCsv(url){ return guardedSheetText(url, sheetLabel(url), ()=>fetchSheetCsvRaw(url)); }
+// row-count memory is kept per month label + sheet: a rolling workbook that moves to a new month starts fresh
+async function fetchSheetCsv(url){ return guardedSheetText(sheetLabel(url)+'|'+url, sheetLabel(url), ()=>fetchSheetCsvRaw(url)); }
 async function fetchSheetCsvRaw(url){
   const csvUrl=sheetUrlToCsvUrl(url);
   let res;
