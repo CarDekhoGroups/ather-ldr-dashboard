@@ -5613,6 +5613,7 @@ var FIREBASE_CONFIG={
   appId:'1:1051099492061:web:bfe9cd3db415b162803534',
 };
 var ADMIN_EMAILS=['utkarsh.kumar@girnarsoft.com','aditya.kumar@girnarsoft.com','aabhas.gugnani@girnarsoft.com'];
+var FULL_ACCESS_EMAILS=['sudhir.pai@girnarsoft.com']; // pre-approved full access on first sign-in (see firestore.rules fullAccessEmail)
 var ALLOWED_DOMAINS=['@girnarsoft.com','@girnarcare.com'];
 var USERS_COL='ather_users';
 var PRESENCE_PATH='ather_presence';
@@ -5639,7 +5640,7 @@ function ensureUserDoc(user){
   return ref.get().then(function(snap){
     if(!snap.exists){
       return ref.set({email:user.email,displayName:user.displayName||user.email,photoURL:user.photoURL||'',
-        role:isAdmin?'admin':(user.email.endsWith('@girnarsoft.com')?'viewer':'pending'),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
+        role:isAdmin?'admin':(FULL_ACCESS_EMAILS.includes(user.email)?'full':(user.email.endsWith('@girnarsoft.com')?'viewer':'pending')),createdAt:firebase.firestore.FieldValue.serverTimestamp()});
     }
     var updates={};
     if(snap.data().email!==user.email)Object.assign(updates,{email:user.email,displayName:user.displayName||user.email,photoURL:user.photoURL||''});
